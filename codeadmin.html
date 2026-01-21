@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .admin-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .admin-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .admin-header h1 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 2rem 0;
+            justify-content: center;
+        }
+
+        .admin-tab {
+            padding: 0.8rem 1.5rem;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .admin-tab:hover {
+            background: #2980b9;
+        }
+
+        .admin-tab.active {
+            background: #2c3e50;
+        }
+
+        .admin-section {
+            display: none;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 0.5rem;
+        }
+
+        .btn-delete:hover {
+            background: #c0392b;
+        }
+
+        .existing-items {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #eee;
+        }
+
+        .item-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1><i class="fas fa-cog"></i> Portfolio Editor</h1>
+            <p>Edit your portfolio information here</p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="admin-nav">
+            <button class="admin-tab active" onclick="showAdminSection('profile')">Profile</button>
+            <button class="admin-tab" onclick="showAdminSection('education')">Education</button>
+            <button class="admin-tab" onclick="showAdminSection('certificates')">Certificates</button>
+            <button class="admin-tab" onclick="showAdminSection('skills')">Skills</button>
+            <button class="admin-tab" onclick="showAdminSection('grades')">Grades</button>
+        </div>
+
+        <!-- Profile Section -->
+        <section id="admin-profile" class="card admin-section active">
+            <h2>Edit Profile</h2>
+            <form id="profile-form">
+                <div class="form-group">
+                    <label for="edit-name">Full Name</label>
+                    <input type="text" id="edit-name" value="Alex Johnson">
+                </div>
+                <div class="form-group">
+                    <label for="edit-title">Job Title</label>
+                    <input type="text" id="edit-title" value="Software Developer">
+                </div>
+                <div class="form-group">
+                    <label for="edit-location">Location</label>
+                    <input type="text" id="edit-location" value="New York, USA">
+                </div>
+                <div class="form-group">
+                    <label for="edit-bio">Bio</label>
+                    <textarea id="edit-bio" rows="4">Passionate developer with expertise in web technologies and data analysis. Always eager to learn new skills and take on challenging projects.</textarea>
+                </div>
+                <div class="form-group">
+                    <label for="edit-email">Email</label>
+                    <input type="email" id="edit-email" value="alex@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="edit-phone">Phone</label>
+                    <input type="tel" id="edit-phone" value="+1 (234) 567-8900">
+                </div>
+                <button type="submit" class="btn-save">Save Profile</button>
+            </form>
+        </section>
+
+        <!-- Education Section -->
+        <section id="admin-education" class="card admin-section">
+            <h2>Add Education</h2>
+            <form id="education-form">
+                <div class="form-group">
+                    <label for="edit-school">School Name</label>
+                    <input type="text" id="edit-school" placeholder="University Name">
+                </div>
+                <div class="form-group">
+                    <label for="edit-degree">Degree/Field</label>
+                    <input type="text" id="edit-degree" placeholder="Computer Science">
+                </div>
+                <div class="form-group">
+                    <label for="edit-years">Years</label>
+                    <input type="text" id="edit-years" placeholder="2019-2023">
+                </div>
+                <div class="form-group">
+                    <label for="edit-gpa">GPA/Grade</label>
+                    <input type="text" id="edit-gpa" placeholder="3.8/4.0">
+                </div>
+                <button type="submit" class="btn-save">Add Education</button>
+            </form>
+
+            <div class="existing-items">
+                <h3>Current Education</h3>
+                <div id="education-items">
+                    <div class="item-card">
+                        <div class="item-header">
+                            <h4>University of Technology</h4>
+                            <button class="btn-delete">Delete</button>
+                        </div>
+                        <p>Computer Science | 2019-2023</p>
+                        <p>GPA: 3.8/4.0</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificates Section -->
+        <section id="admin-certificates" class="card admin-section">
+            <h2>Add Certificate</h2>
+            <form id="certificate-form">
+                <div class="form-group">
+                    <label for="edit-cert-name">Certificate Name</label>
+                    <input type="text" id="edit-cert-name" placeholder="Web Development Certification">
+                </div>
+                <div class="form-group">
+                    <label for="edit-cert-org">Issuing Organization</label>
+                    <input type="text" id="edit-cert-org" placeholder="FreeCodeCamp">
+                </div>
+                <div class="form-group">
+                    <label for="edit-cert-year">Year</label>
+                    <input type="text" id="edit-cert-year" placeholder="2023">
+                </div>
+                <button type="submit" class="btn-save">Add Certificate</button>
+            </form>
+
+            <div class="existing-items">
+                <h3>Current Certificates</h3>
+                <div id="certificate-items">
+                    <div class="item-card">
+                        <div class="item-header">
+                            <h4>Web Development Certification</h4>
+                            <button class="btn-delete">Delete</button>
+                        </div>
+                        <p>FreeCodeCamp | 2023</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="admin-skills" class="card admin-section">
+            <h2>Add Skill</h2>
+            <form id="skills-form">
+                <div class="form-group">
+                    <label for="edit-skill-name">Skill Name</label>
+                    <input type="text" id="edit-skill-name" placeholder="JavaScript">
+                </div>
+                <div class="form-group">
+                    <label for="edit-skill-type">Skill Type</label>
+                    <select id="edit-skill-type">
+                        <option value="technical">Technical Skill</option>
+                        <option value="soft">Soft Skill</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-save">Add Skill</button>
+            </form>
+
+            <div class="existing-items">
+                <h3>Current Skills</h3>
+                <div class="skills-container">
+                    <div>
+                        <h4>Technical Skills</h4>
+                        <div id="tech-skills-list">
+                            <span class="skill-tag">HTML/CSS <button class="btn-delete">×</button></span>
+                            <span class="skill-tag">JavaScript <button class="btn-delete">×</button></span>
+                        </div>
+                    </div>
+                    <div>
+                        <h4>Soft Skills</h4>
+                        <div id="soft-skills-list">
+                            <span class="skill-tag">Communication <button class="btn-delete">×</button></span>
+                            <span class="skill-tag">Teamwork <button class="btn-delete">×</button></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grades Section -->
+        <section id="admin-grades" class="card admin-section">
+            <h2>Add Grade Record</h2>
+            <form id="grades-form">
+                <div class="form-group">
+                    <label for="edit-subject">Subject</label>
+                    <input type="text" id="edit-subject" placeholder="Data Structures">
+                </div>
+                <div class="form-group">
+                    <label for="edit-grade">Grade</label>
+                    <input type="text" id="edit-grade" placeholder="A">
+                </div>
+                <div class="form-group">
+                    <label for="edit-grade-year">Year</label>
+                    <input type="text" id="edit-grade-year" placeholder="2022">
+                </div>
+                <button type="submit" class="btn-save">Add Record</button>
+            </form>
+
+            <div class="existing-items">
+                <h3>Current Records</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Grade</th>
+                                <th>Year</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="grades-items">
+                            <tr>
+                                <td>Data Structures</td>
+                                <td>A</td>
+                                <td>2022</td>
+                                <td><button class="btn-delete">Delete</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Qualifications | Professional Profile</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">MyQualify</div>
+                <ul class="nav-links">
+                    <li><a href="#profile">Profile</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#certificates">Certificates</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#grades">Grades</a></li>
+                    <li><a href="admin.html" class="admin-link"><i class="fas fa-edit"></i> Edit</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Profile Section -->
+        <section id="profile" class="card profile-card">
+            <div class="profile-header">
+                <img id="profile-img" src="https://via.placeholder.com/150" alt="Profile Photo">
+                <div>
+                    <h1 id="profile-name">Alex Johnson</h1>
+                    <p id="profile-title">Software Developer</p>
+                    <p id="profile-location"><i class="fas fa-map-marker-alt"></i> New York, USA</p>
+                </div>
+            </div>
+            <p id="profile-bio">Passionate developer with expertise in web technologies and data analysis. Always eager to learn new skills and take on challenging projects.</p>
+            <div class="contact-info">
+                <p><i class="fas fa-envelope"></i> <span id="profile-email">alex@example.com</span></p>
+                <p><i class="fas fa-phone"></i> <span id="profile-phone">+1 (234) 567-8900</span></p>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="card">
+            <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+            <div id="education-list">
+                <div class="education-item">
+                    <h3>University of Technology</h3>
+                    <p class="meta">Computer Science | 2019-2023</p>
+                    <p class="meta">GPA: 3.8/4.0</p>
+                    <p>Bachelor of Science in Computer Science with honors</p>
+                </div>
+            </div>
+            <button class="btn-add" onclick="showAddForm('education')">+ Add Education</button>
+        </section>
+
+        <!-- Certificates Section -->
+        <section id="certificates" class="card">
+            <h2><i class="fas fa-certificate"></i> Certificates</h2>
+            <div id="certificates-list">
+                <div class="certificate-item">
+                    <h3>Web Development Certification</h3>
+                    <p class="meta">FreeCodeCamp | 2023</p>
+                    <a href="#" class="btn-view">View Certificate</a>
+                </div>
+            </div>
+            <button class="btn-add" onclick="showAddForm('certificates')">+ Add Certificate</button>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="card">
+            <h2><i class="fas fa-code"></i> Skills</h2>
+            <div class="skills-container">
+                <div class="skills-column">
+                    <h3>Technical Skills</h3>
+                    <div id="technical-skills-list" class="skills-list">
+                        <span class="skill-tag">HTML/CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">Python</span>
+                    </div>
+                </div>
+                <div class="skills-column">
+                    <h3>Soft Skills</h3>
+                    <div id="soft-skills-list" class="skills-list">
+                        <span class="skill-tag">Communication</span>
+                        <span class="skill-tag">Teamwork</span>
+                        <span class="skill-tag">Problem Solving</span>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-add" onclick="showAddForm('skills')">+ Add Skill</button>
+        </section>
+
+        <!-- Grades Section -->
+        <section id="grades" class="card">
+            <h2><i class="fas fa-chart-line"></i> Academic Records</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Grade</th>
+                            <th>Year</th>
+                        </tr>
+                    </thead>
+                    <tbody id="grades-table">
+                        <tr>
+                            <td>Data Structures</td>
+                            <td>A</td>
+                            <td>2022</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <button class="btn-add" onclick="showAddForm('grades')">+ Add Record</button>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 My Qualifications Portfolio</p>
+            <p>Last updated: <span id="current-date"></span></p>
+        </div>
+    </footer>
+
+    <!-- Add Item Modal -->
+    <div id="add-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3 id="modal-title">Add Item</h3>
+            <form id="add-form">
+                <div id="form-fields">
+                    <!-- Dynamic form fields will go here -->
+                </div>
+                <button type="submit" class="btn-save">Save</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
